@@ -394,6 +394,26 @@ footer small{display:block;font-size:.76rem;color:var(--mute);letter-spacing:.04
   .close-btn{top:.8rem;right:.8rem;padding:.6rem .9rem}
   .lb-footer{flex-direction:column;gap:.4rem;align-items:flex-start}
 }
+
+/* Mobilni prikaz: uži retci teksta i bez vodoravnog pomicanja stranice */
+@media (max-width:560px){
+  /* Zaključaj vodoravno pomicanje (iOS/Android ga inače dopuštaju kad nešto viri izvan ekrana) */
+  html{overflow-x:hidden}
+  body{overflow-x:clip;overflow-wrap:break-word}
+
+  /* Veći bočni razmaci: tekst više ne ide od ruba do ruba ekrana (uključujući naslovnu sekciju) */
+  .wrap,.hero-wrap{width:calc(100% - 3.5rem)}
+
+  /* Slika u naslovnici se pri povećanju (scale) više ne širi izvan ekrana */
+  .hero-img-wrap{overflow:hidden}
+
+  /* Stupci koji se ne smiju širiti zbog dugih riječi ili sadržaja */
+  .hero-main,.sec-head,.section-with-side,.about,.feature,.barbara,.contact,
+  .pgrid,.cards,.album-grid,.note.pic,.roles{grid-template-columns:minmax(0,1fr)}
+  .strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip-next .wrap>div{grid-template-columns:minmax(0,1fr)}
+  .songs li{grid-template-columns:2.4rem minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
