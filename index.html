@@ -243,7 +243,7 @@ figcaption{font-size:.82rem;color:var(--mute);margin-top:1.4rem;padding-left:1re
 .album-content .action{font:500 .72rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.5rem;margin-top:.6rem}
 
 /* Lightbox preglednik */
-dialog#lb{border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:var(--text);padding:0}
+dialog#lb{border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:var(--text);padding:0;overscroll-behavior:contain}
 dialog#lb::backdrop{background:rgba(4,5,5,.96);backdrop-filter:blur(10px)}
 dialog#lb[open]{display:grid;place-items:center;animation:fade .35s var(--ease)}
 .lb-box{position:relative;width:min(1100px,94vw);max-height:92vh;display:flex;flex-direction:column;align-items:center}
@@ -288,6 +288,21 @@ footer{padding:4rem 0 3rem;border-top:1px solid var(--line);text-align:center}
 .social a{font:500 .7rem var(--sans);letter-spacing:.2em;text-transform:uppercase}
 footer small{display:block;font-size:.76rem;color:var(--mute);letter-spacing:.04em}
 .missing{visibility:hidden}
+
+/* Naši prijatelji, sponzori i donatori */
+.sponsors{display:flex;flex-direction:column;align-items:center;gap:clamp(1.4rem,3vw,2.2rem)}
+.sp-row{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(.8rem,1.6vw,1.1rem)}
+.sp{--h:64px;display:block;width:calc(var(--h) * 2.2);height:var(--h);background:#fff;border:1px solid var(--line);border-radius:3px;overflow:hidden;transition:border-color .4s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease)}
+.sp img{width:100%;height:100%;object-fit:contain}
+.sp:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(0,0,0,.7)}
+.sp-1 .sp{--h:clamp(96px,11vw,132px)}
+.sp-2 .sp{--h:clamp(84px,9vw,112px)}
+.sp-3 .sp{--h:clamp(72px,7.6vw,94px)}
+.sp-4 .sp{--h:clamp(60px,6.4vw,78px)}
+.sp-5 .sp{--h:clamp(52px,5.4vw,64px)}
+
+/* Obostrano poravnanje teksta */
+p,figcaption{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
 
 /* Animacije */
 .rv{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
@@ -415,6 +430,14 @@ footer small{display:block;font-size:.76rem;color:var(--mute);letter-spacing:.04
   .strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
   .strip-next .wrap>div{grid-template-columns:minmax(0,1fr)}
   .songs li{grid-template-columns:2.4rem minmax(0,1fr)}
+
+  /* Sponzori na mobitelu: piramida po širini ekrana */
+  .sponsors{gap:1.2rem}
+  .sp-row{gap:.6rem}
+  .sp-1 .sp{--h:calc((100vw - 3.5rem) * .72 / 2.2)}
+  .sp-2 .sp{--h:calc((100vw - 3.5rem) * .6 / 2.2)}
+  .sp-3 .sp{--h:calc((100vw - 3.5rem - .6rem) / 2 / 2.2)}
+  .sp-4 .sp,.sp-5 .sp{--h:calc((100vw - 3.5rem - 1.2rem) / 3 / 2.2)}
 }
 </style>
 </head>
@@ -503,7 +526,7 @@ footer small{display:block;font-size:.76rem;color:var(--mute);letter-spacing:.04
     <!-- Slika pogled.jpg između naslova O Udruzi i Tko smo -->
     <div class="banner-photo rv">
       <figure class="banner-fig natural">
-        <img data-img src="images/pogled.jpg" alt="Članovi Udruge SRETNO! - pogled" loading="lazy" decoding="async">
+        <img data-img src="images/pogled.jpg" width="6000" height="4000" style="aspect-ratio:3/2" alt="Članovi Udruge SRETNO! - pogled" loading="lazy" decoding="async">
         <figcaption>Zajedništvo i ponos generacija studenata Rudarsko-geološko-naftnog fakulteta</figcaption>
       </figure>
     </div>
@@ -520,7 +543,7 @@ footer small{display:block;font-size:.76rem;color:var(--mute);letter-spacing:.04
         <dl>
           <div><dt>Osnovana</dt><dd>1998.</dd></div>
           <div><dt>Sjedište</dt><dd>RGN fakultet, Pierottijeva 6, Zagreb</dd></div>
-          <div><dt>Predsjednik Udruge</dt><dd>Filip Božić, mag. ing. petrol.</dd></div>
+          <div><dt>Predsjednik Udruge</dt><dd>Marko Blažević, dipl. ing.</dd></div>
           <div><dt>Ritam Skoka</dt><dd>svake dvije godine</dd></div>
           <div><dt>Posljednji Skok</dt><dd>XXXVI., 5. prosinca 2026.</dd></div>
           <div><dt>Sljedeći Skok</dt><dd id="aboutNextSkok">XXXVII., 8. prosinca 2028.</dd></div>
@@ -630,7 +653,7 @@ footer small{display:block;font-size:.76rem;color:var(--mute);letter-spacing:.04
         <p class="rv" style="max-width:760px">Ceremonijal traje oko sat i trideset minuta, a uzvanici sjede u dvorani. Tijekom ceremonijala dopušteno je piti samo prema scenariju priredbe. Nakon ceremonijala slijede svečana večera i rudarski ples, na kojima mlade bajte zajedno sa starim bajtama slave dugo u noć.</p>
       </div>
       <aside class="side-illust rv" style="--d:.2s">
-        <img data-img src="images/večera_2.png" alt="Zajedništvo i večera Skoka preko kože" loading="lazy" decoding="async">
+        <img data-img src="images/večera_2.png" width="688" height="472" alt="Zajedništvo i večera Skoka preko kože" loading="lazy" decoding="async">
       </aside>
     </div>
 
@@ -665,7 +688,7 @@ footer small{display:block;font-size:.76rem;color:var(--mute);letter-spacing:.04
     <!-- Slika pjev.jpg ispod naslova sekcije Rudarske pjesme -->
     <div class="banner-photo rv">
       <figure class="banner-fig natural">
-        <img data-img src="images/pjev.jpeg" alt="Pjesma i veselje ceremonijala Skoka" loading="lazy" decoding="async">
+        <img data-img src="images/pjev.jpeg" width="2048" height="1362" style="aspect-ratio:2048/1362" alt="Pjesma i veselje ceremonijala Skoka" loading="lazy" decoding="async">
         <figcaption>Rudarske pjesme odjekuju dvoranom pod ravnanjem Cantora</figcaption>
       </figure>
     </div>
@@ -688,7 +711,7 @@ footer small{display:block;font-size:.76rem;color:var(--mute);letter-spacing:.04
         <p class="rv" style="margin-top:2rem;font-size:.9rem;color:var(--mute)">Tekstovi pjesama nalaze se u Rudarskoj pjesmarici Udruge „Sretno!”.</p>
       </div>
       <aside class="side-illust rv" style="--d:.2s">
-        <img data-img src="images/surfer_2.png" alt="Studentski duh i tradicija" loading="lazy" decoding="async">
+        <img data-img src="images/surfer_2.png" width="460" height="543" alt="Studentski duh i tradicija" loading="lazy" decoding="async">
       </aside>
     </div>
   </div>
@@ -857,7 +880,7 @@ footer small{display:block;font-size:.76rem;color:var(--mute);letter-spacing:.04
           <div><small>Društvene mreže</small><a href="https://www.instagram.com/udrugasretno" target="_blank" rel="noopener noreferrer">Instagram @udrugasretno</a><br><a href="https://www.facebook.com/search/top?q=Udruga%20Sretno!" target="_blank" rel="noopener noreferrer">Facebook Udruga Sretno!</a></div>
           <div><small>Sljedeći Skok</small><span id="contactNextSkok">XXXVII. Skok preko kože<br>8. prosinca 2028. u 19:00<br>Kristalna dvorana, Hotel Westin, Zagreb</span></div>
           <div><small>Sjedište</small><span>Pierottijeva ulica 6 (RGN fakultet)<br>10 000 Zagreb, Hrvatska</span></div>
-          <div><small>Predsjednik Udruge</small><span>Filip Božić, mag. ing. petrol.</span></div>
+          <div><small>Predsjednik Udruge</small><span>Marko Blažević, dipl. ing.</span></div>
         </div>
       </div>
       <form id="form" class="rv" style="--d:.15s">
@@ -870,6 +893,41 @@ footer small{display:block;font-size:.76rem;color:var(--mute);letter-spacing:.04
         <button class="btn btn-solid" type="submit">Pošalji poruku</button>
         <p class="hint">Poruka se otvara u vašem programu za e-poštu i šalje na usretno@gmail.com.</p>
       </form>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="sponzori">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="no">08</span><span class="eyebrow">Hvala na potpori</span><h2>Naši prijatelji, sponzori i donatori</h2></div>
+    <div class="sponsors">
+      <div class="sp-row sp-1 rv">
+        <a class="sp" href="https://www.ina.hr" target="_blank" rel="noopener noreferrer" title="INA – Industrija nafte d.d."><img src="sponzori/ina.png" alt="INA – Industrija nafte d.d." loading="lazy" decoding="async" style="transform:scale(1.956) translate(-0.0%,0.16%)"></a>
+      </div>
+      <div class="sp-row sp-2 rv" style="--d:0.08s">
+        <a class="sp" href="https://www.holcim.hr" target="_blank" rel="noopener noreferrer" title="Holcim Hrvatska"><img src="sponzori/holcim.png" alt="Holcim Hrvatska" loading="lazy" decoding="async" style="transform:scale(1.956) translate(-0.0%,0.08%)"></a>
+      </div>
+      <div class="sp-row sp-3 rv" style="--d:0.16s">
+        <a class="sp" href="https://dok-ing.hr" target="_blank" rel="noopener noreferrer" title="DOK-ING Mining"><img src="sponzori/doking.png" alt="DOK-ING Mining" loading="lazy" decoding="async" style="transform:scale(1.185) translate(-0.0%,0.03%)"></a>
+        <a class="sp" href="https://www.goe-group.com" target="_blank" rel="noopener noreferrer" title="GOE – Global Offshore Engineering"><img src="sponzori/GOE1.png" alt="GOE – Global Offshore Engineering" loading="lazy" decoding="async" style="transform:scale(1.802) translate(-0.0%,-0.0%)"></a>
+      </div>
+      <div class="sp-row sp-4 rv" style="--d:0.24s">
+        <a class="sp" href="https://www.lng.hr" target="_blank" rel="noopener noreferrer" title="LNG Hrvatska"><img src="sponzori/LNG_HR.jpg" alt="LNG Hrvatska" loading="lazy" decoding="async" style="transform:scale(1.733) translate(-0.0%,-0.0%)"></a>
+        <a class="sp" href="https://www.psp.hr" target="_blank" rel="noopener noreferrer" title="PSP – Podzemno skladište plina"><img src="sponzori/psp.jpg" alt="PSP – Podzemno skladište plina" loading="lazy" decoding="async" style="transform:scale(0.879) translate(-0.24%,-0.35%);filter:brightness(1.06)"></a>
+        <a class="sp" href="https://colas.hr/hr/hr-colas-mineral" target="_blank" rel="noopener noreferrer" title="Colas Mineral"><img src="sponzori/colas.png" alt="Colas Mineral" loading="lazy" decoding="async" style="transform:scale(0.748) translate(-0.0%,-0.0%)"></a>
+        <a class="sp" href="https://www.cropex.hr" target="_blank" rel="noopener noreferrer" title="CROPEX – Hrvatska burza električne energije"><img src="sponzori/cropex.png" alt="CROPEX – Hrvatska burza električne energije" loading="lazy" decoding="async" style="transform:scale(1.472) translate(-1.21%,-1.11%)"></a>
+        <a class="sp" href="https://www.hunig.hr" target="_blank" rel="noopener noreferrer" title="HUNIG – Hrvatska udruga naftnih inženjera i geologa"><img src="sponzori/HUNING.png" alt="HUNIG – Hrvatska udruga naftnih inženjera i geologa" loading="lazy" decoding="async" style="transform:scale(0.83) translate(-0.0%,0.21%)"></a>
+        <a class="sp" href="https://www.plinacro.hr" target="_blank" rel="noopener noreferrer" title="Plinacro"><img src="sponzori/plinacro.png" alt="Plinacro" loading="lazy" decoding="async" style="transform:scale(0.928) translate(-0.0%,-0.0%)"></a>
+      </div>
+      <div class="sp-row sp-5 rv" style="--d:0.32s">
+        <a class="sp" href="https://www.strabag.hr" target="_blank" rel="noopener noreferrer" title="STRABAG"><img src="sponzori/Strabag.svg" alt="STRABAG" loading="lazy" decoding="async" style="transform:scale(0.838) translate(-0.0%,1.22%)"></a>
+        <a class="sp" href="https://vis-viva-gsm.com" target="_blank" rel="noopener noreferrer" title="VIS VIVA GSM"><img src="sponzori/visviva.png" alt="VIS VIVA GSM" loading="lazy" decoding="async" style="transform:scale(1.707) translate(0.03%,-6.07%)"></a>
+        <a class="sp" href="https://www.rgn.unizg.hr" target="_blank" rel="noopener noreferrer" title="RGNF – Zavod za rudarstvo"><img src="sponzori/zavod1.jpeg" alt="RGNF – Zavod za rudarstvo" loading="lazy" decoding="async" style="transform:scale(1.6) translate(-0.68%,-0.03%);filter:brightness(1.06)"></a>
+        <a class="sp" href="https://www.rgn.unizg.hr" target="_blank" rel="noopener noreferrer" title="RGNF – Zavod za mineralogiju, petrologiju i mineralne sirovine"><img src="sponzori/zavod3.jpeg" alt="RGNF – Zavod za mineralogiju, petrologiju i mineralne sirovine" loading="lazy" decoding="async" style="transform:scale(1.497) translate(-0.7%,-0.56%);filter:brightness(1.06)"></a>
+        <a class="sp" href="https://www.rgn.unizg.hr" target="_blank" rel="noopener noreferrer" title="RGNF – Zavod za geologiju i geološko inženjerstvo"><img src="sponzori/zavod2.jpeg" alt="RGNF – Zavod za geologiju i geološko inženjerstvo" loading="lazy" decoding="async" style="transform:scale(1.495) translate(-0.74%,-0.53%);filter:brightness(1.06)"></a>
+        <a class="sp" href="https://www.zmajskapivovara.hr" target="_blank" rel="noopener noreferrer" title="Zmajska pivovara"><img src="sponzori/zmajska.png" alt="Zmajska pivovara" loading="lazy" decoding="async" style="transform:scale(0.957) translate(0.46%,4.06%);filter:brightness(1.06)"></a>
+        <a class="sp" href="https://www.geologija.hr" target="_blank" rel="noopener noreferrer" title="HGD – Hrvatsko geološko društvo"><img src="sponzori/HGD.jpg" alt="HGD – Hrvatsko geološko društvo" loading="lazy" decoding="async" style="transform:scale(0.729) translate(-0.14%,0.2%)"></a>
+      </div>
     </div>
   </div>
 </section>
@@ -918,6 +976,40 @@ footer small{display:block;font-size:.76rem;color:var(--mute);letter-spacing:.04
   addEventListener('scroll',onScroll,{passive:true});onScroll();
   burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.textContent=o?'Zatvori':'Izbornik'};
   links.forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false);burger.textContent='Izbornik'}));
+
+  // Precizan skok na sekcije: ispravlja odstupanje kad se slike iznad cilja učitaju tijekom pomicanja
+  const rootEl=document.documentElement;
+  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  let jumpTimer=null;
+  const stopJump=()=>{if(jumpTimer){clearInterval(jumpTimer);jumpTimer=null}};
+  const targetY=t=>{
+    const pad=parseFloat(getComputedStyle(rootEl).scrollPaddingTop)||0;
+    return Math.max(0,Math.min(Math.round(t.getBoundingClientRect().top+scrollY-pad),rootEl.scrollHeight-innerHeight));
+  };
+  const jumpTo=t=>{
+    stopJump();
+    const beh=reduceMotion.matches?'auto':'smooth';
+    scrollTo({top:targetY(t),behavior:beh});
+    let last=scrollY,settled=0,ticks=0;
+    jumpTimer=setInterval(()=>{
+      const y=scrollY;
+      if(Math.abs(y-last)<1){
+        const goal=targetY(t);
+        if(Math.abs(goal-y)>2){scrollTo({top:goal,behavior:beh});settled=0}
+        else if(++settled>=4) stopJump();
+      }
+      last=y;
+      if(++ticks>50) stopJump();
+    },120);
+  };
+  ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stopJump,{passive:true}));
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+    const id=a.getAttribute('href').slice(1),t=id&&document.getElementById(id);
+    if(!t) return;
+    e.preventDefault();
+    if(location.hash!=='#'+id) history.pushState(null,'','#'+id);
+    jumpTo(t);
+  }));
 
   // Animacija pri skrolanju
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
@@ -1016,10 +1108,25 @@ footer small{display:block;font-size:.76rem;color:var(--mute);letter-spacing:.04
     lbCount.textContent = `${curIdx} / ${curAlbum.count}`;
   }
 
+  // Zaključavanje pomicanja stranice dok je preglednik fotografija otvoren
+  const lockScroll = ()=>{
+    const sw = innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    if(sw > 0) document.body.style.paddingRight = sw + 'px';
+  };
+  const unlockScroll = ()=>{
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    document.body.style.paddingRight = '';
+  };
+  lb.addEventListener('close', unlockScroll);
+
   window.openAlbum = (id)=>{
     currentAlbumId = id;
     curAlbum = albums[id];
     showImage(1);
+    lockScroll();
     lb.showModal();
   };
 
@@ -1036,13 +1143,23 @@ footer small{display:block;font-size:.76rem;color:var(--mute);letter-spacing:.04
     if(e.key === 'Escape') lb.close();
   });
 
-  // Swipe podrška za mobitele
-  let touchStartX = 0;
-  lb.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+  // Swipe podrška za mobitele (bez listanja dok se zumira ili je stranica uvećana)
+  let touchStartX = 0, touchStartY = 0, multiTouch = false, zoomedAtStart = false;
+  const pageZoomed = () => !!(window.visualViewport && visualViewport.scale > 1.01);
+  lb.addEventListener('touchstart', e => {
+    if(e.touches.length > 1){ multiTouch = true; return; }
+    multiTouch = false;
+    zoomedAtStart = pageZoomed();
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, {passive:true});
+  lb.addEventListener('touchmove', e => { if(e.touches.length > 1) multiTouch = true; }, {passive:true});
   lb.addEventListener('touchend', e => {
-    const touchEndX = e.changedTouches[0].screenX;
-    if(touchStartX - touchEndX > 45) showImage(curIdx + 1);
-    if(touchEndX - touchStartX > 45) showImage(curIdx - 1);
+    if(e.touches.length > 0) return;
+    if(multiTouch || zoomedAtStart || pageZoomed()){ multiTouch = false; return; }
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) showImage(curIdx + (dx < 0 ? 1 : -1));
   }, {passive:true});
 
   // Obrazac za kontakt
